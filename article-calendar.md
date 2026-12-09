@@ -101,7 +101,7 @@ merged.
 - [x] Knee pain: when a pain clinic can help, and when to see an orthopedist (Patient Guides) — 2026-11-11
 - [x] Nerve blocks explained: diagnostic vs. therapeutic, and why the difference matters (Treatments Explained) — 2026-11-18
 - [x] Neck pain: when to see a pain specialist, and when to wait (Patient Guides) — 2026-11-25
-- [x] Physical therapist, chiropractor or pain clinic: who to see first for back pain (Choosing a Clinic) — 2026-12-02
+- [x] Physical therapist, chiropractor or pain clinic: who to see first for back pain (Choosing a Clinic) — 2026-12-09
 - [ ] Trigger point injections: what they are and when they help (Treatments Explained)
 - [ ] Do you need a referral to see a pain specialist? (Patient Guides)
 - [ ] Why some clinics show "Basic listing" instead of a score (Inside the Rankings)

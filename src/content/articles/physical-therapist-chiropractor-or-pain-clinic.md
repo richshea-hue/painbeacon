@@ -1,7 +1,7 @@
 ---
 title: 'Back Pain: PT, Chiropractor or Pain Clinic First?'
 dek: 'For new back pain, a pain clinic is rarely the first stop. Here is what physical therapists, chiropractors and pain clinics each do, and when to move from one to the next.'
-date: 2026-12-02
+date: 2026-12-09
 category: 'Choosing a Clinic'
 heroImg: '/images/news/physical-therapist-chiropractor-or-pain-clinic/physical-therapist-assessing-patient-lower-back-hero.jpg'
 heroAlt: 'A therapist with short dark hair places both hands on the lower back of a standing patient in a white shirt, in a bright room with a large window.'
