@@ -457,6 +457,46 @@
       ]
     },
     {
+      "page": "news/physical-therapist-chiropractor-or-pain-clinic",
+      "role": "hero",
+      "pexels_id": 5793653,
+      "src_url": "https://www.pexels.com/photo/5793653/",
+      "photographer": null,
+      "source_md5": "05d78d5a2a5a53186f423eecd86d90bc",
+      "files": [
+        {
+          "path": "/images/news/physical-therapist-chiropractor-or-pain-clinic/physical-therapist-assessing-patient-lower-back-hero.jpg",
+          "md5": "2a2637144b18d7f6fa5727bb2ad2e628",
+          "bytes": 83932
+        },
+        {
+          "path": "/images/news/physical-therapist-chiropractor-or-pain-clinic/physical-therapist-assessing-patient-lower-back-thumb.jpg",
+          "md5": "4ba8b0e0259f7daa54a17b5e103e9532",
+          "bytes": 26212
+        },
+        {
+          "path": "/images/news/physical-therapist-chiropractor-or-pain-clinic/physical-therapist-assessing-patient-lower-back-share.jpg",
+          "md5": "8b8b6284f6458c801f2ce6c3f7d32395",
+          "bytes": 70252
+        }
+      ]
+    },
+    {
+      "page": "news/physical-therapist-chiropractor-or-pain-clinic",
+      "role": "inline",
+      "pexels_id": 11509788,
+      "src_url": "https://www.pexels.com/photo/11509788/",
+      "photographer": null,
+      "source_md5": "2c005505c411ec36ec23d590e1cd44b3",
+      "files": [
+        {
+          "path": "/images/news/physical-therapist-chiropractor-or-pain-clinic/person-holding-lower-back-in-pain.jpg",
+          "md5": "b771ddf4e0b356f8ede3fb3522900950",
+          "bytes": 83742
+        }
+      ]
+    },
+    {
       "page": "news/questions-to-ask-before-a-pain-procedure",
       "role": "hero",
       "pexels_id": 12599544,
