@@ -1,0 +1,33 @@
+---
+// The page body for a clinic that has permanently closed.
+//
+// Nobody is meant to land on /clinic-closed/ itself. functions/clinic/
+// _middleware.js serves this HTML, with status 410 Gone, at the closed
+// clinic's OLD address (/clinic/<slug>/), after filling in the three
+// data-closed-* slots below with that clinic's name and area. Read on its own
+// it is a sensible generic page, which is also what a visitor gets if the
+// fill-in ever fails.
+//
+// noindex, and deliberately not in the sitemap.
+import Base from '../layouts/Base.astro';
+---
+<Base title="This clinic has permanently closed"
+      description="This pain clinic has permanently closed and is no longer listed."
+      noindex={true}>
+  <div class="wrap narrow prose">
+    <h1><span data-closed-name>This clinic</span> has permanently closed</h1>
+    <p class="lede">
+      <span data-closed-detail>This practice</span> is no longer open, so we have
+      removed its listing.
+    </p>
+    <p>
+      Looking for care nearby? Browse
+      <a data-closed-area href="/pain-clinics/">pain clinics by state</a>,
+      or <a href="/map/">search the map</a> by city or ZIP.
+    </p>
+    <p>
+      If this is your practice and it is open, <a href="/for-practices/">tell us</a>
+      and we will put the listing back.
+    </p>
+  </div>
+</Base>
