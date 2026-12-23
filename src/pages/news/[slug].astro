@@ -64,7 +64,7 @@ const shares = [
 {/* Article art is square — both the generated card and the 1200×1200 shareImg
     crop — so it declares its own dimensions rather than inheriting the site
     card's 1200×630. */}
-<Base title={d.title} description={d.dek} jsonld={[breadcrumbLd(crumbs), articleLd]}
+<Base title={d.searchTitle || d.title} description={d.dek} jsonld={[breadcrumbLd(crumbs), articleLd]}
       ogImage={image} ogImageAlt={imageAlt} ogImageWidth={1200} ogImageHeight={1200}>
   <div class="wrap narrow">
     <Breadcrumbs items={crumbs} />
