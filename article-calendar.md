@@ -102,7 +102,7 @@ merged.
 - [x] Nerve blocks explained: diagnostic vs. therapeutic, and why the difference matters (Treatments Explained) — 2026-11-18
 - [x] Neck pain: when to see a pain specialist, and when to wait (Patient Guides) — 2026-11-25
 - [x] Physical therapist, chiropractor or pain clinic: who to see first for back pain (Choosing a Clinic) — 2026-12-18
-- [ ] Trigger point injections: what they are and when they help (Treatments Explained)
+- [x] Trigger point injections: what they are and when they help (Treatments Explained) — 2026-12-23
 - [ ] Do you need a referral to see a pain specialist? (Patient Guides)
 - [ ] Why some clinics show "Basic listing" instead of a score (Inside the Rankings)
 - [ ] Getting a second opinion or switching pain clinics (Choosing a Clinic)

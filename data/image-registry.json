@@ -766,6 +766,46 @@
       ]
     },
     {
+      "page": "news/trigger-point-injections",
+      "role": "hero",
+      "pexels_id": 20860615,
+      "src_url": "https://www.pexels.com/photo/20860615/",
+      "photographer": null,
+      "source_md5": "dafe54189a0ca6ad5d85939f2a51c87e",
+      "files": [
+        {
+          "path": "/images/news/trigger-point-injections/clinician-examining-upper-back-muscle-pain-hero.jpg",
+          "md5": "955e75b0a39e9bdf6415108b01702cf9",
+          "bytes": 61840
+        },
+        {
+          "path": "/images/news/trigger-point-injections/clinician-examining-upper-back-muscle-pain-thumb.jpg",
+          "md5": "9f6e5b530bae7871bdbef4cfb05b5b69",
+          "bytes": 20299
+        },
+        {
+          "path": "/images/news/trigger-point-injections/clinician-examining-upper-back-muscle-pain-share.jpg",
+          "md5": "ec1de7e0a9ff46c05e19d26b612d08d1",
+          "bytes": 58653
+        }
+      ]
+    },
+    {
+      "page": "news/trigger-point-injections",
+      "role": "inline",
+      "pexels_id": 4506206,
+      "src_url": "https://www.pexels.com/photo/4506206/",
+      "photographer": null,
+      "source_md5": "02e1b1c7f4ac595052cb2341dcb62399",
+      "files": [
+        {
+          "path": "/images/news/trigger-point-injections/therapist-guiding-neck-stretch-muscle-pain.jpg",
+          "md5": "e0dda621f0316aae698792970289bf24",
+          "bytes": 58571
+        }
+      ]
+    },
+    {
       "page": "news/what-interventional-pain-clinics-do",
       "role": "hero",
       "pexels_id": null,
