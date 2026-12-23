@@ -66,7 +66,7 @@ const articleLd = {
 };
 ---
 
-<Base title={d.headline} description={d.dek} jsonld={[breadcrumbLd(crumbs), articleLd]}>
+<Base title={d.searchTitle || d.headline} description={d.dek} jsonld={[breadcrumbLd(crumbs), articleLd]}>
   <div class="wrap narrow prose">
     <Breadcrumbs items={crumbs} />
     <p class="eyebrow">Featured research · Published in {d.journal}</p>

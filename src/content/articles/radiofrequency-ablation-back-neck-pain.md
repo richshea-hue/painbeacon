@@ -1,5 +1,6 @@
 ---
 title: 'Radiofrequency Ablation for Back and Neck Pain: What It Is and Who It Helps'
+searchTitle: "Radiofrequency Ablation for Back and Neck Pain: Who It Helps"
 dek: 'Radiofrequency ablation quiets the small nerves that carry pain from worn spine joints. Who it suits, why you are tested first, and how long relief tends to last.'
 date: 2026-10-07
 category: 'Treatments Explained'

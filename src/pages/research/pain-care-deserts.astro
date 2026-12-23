@@ -11,7 +11,7 @@ const fmt = (n) => n.toLocaleString('en-US');
 const millions = (n) => (n / 1e6 >= 10 ? Math.round(n / 1e6) : +(n / 1e6).toFixed(1));
 
 const year = S.generatedAt.slice(0, 4);
-const title = `Pain Care Deserts: ${fmt(S.desertCount)} U.S. Counties Have No Pain Management Clinic (${year})`;
+const title = `Pain Care Deserts: ${fmt(S.desertCount)} U.S. Counties With No Pain Clinic (${year})`;
 const description =
   `${fmt(S.desertCount)} of ${fmt(S.totalCounties)} U.S. counties (${S.desertPct}%) have no ` +
   `pain management clinic — ${millions(S.desertPop)} million Americans live in these pain care ` +

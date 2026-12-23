@@ -1,5 +1,6 @@
 ---
 headline: "Patients moved more a year after getting a spinal cord stimulator, but mainly those with leg pain"
+searchTitle: "Spinal Cord Stimulator Patients Moved More, Mainly With Leg Pain"
 dek: "In a European study of 50 adults with lasting pain after lumbar spine surgery, the 32 with a full year of motion-sensor data went from about 34 to 44 minutes of sustained movement a day after a spinal cord stimulator was implanted. The gain showed up in people whose leg pain was worse than their back pain, and there was no untreated comparison group."
 date: 2026-11-22
 crumb: "Spinal cord stimulation: measured mobility"

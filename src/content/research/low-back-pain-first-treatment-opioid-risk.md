@@ -1,5 +1,6 @@
 ---
 headline: "The first treatment for new low back pain was linked to opioid risk a year later"
+searchTitle: "First Treatment for Low Back Pain Linked to Later Opioid Risk"
 dek: "In a study of 399,500 adults on Medicaid, starting treatment for new low back pain with a higher-dose opioid was linked to about 2.5 times the risk of an opioid use disorder or overdose diagnosis within 13 months. Physical therapy and chiropractic care were each linked to about a third lower risk."
 date: 2026-11-14
 crumb: "Low back pain: first treatment and opioid risk"

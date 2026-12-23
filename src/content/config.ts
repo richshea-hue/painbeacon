@@ -7,6 +7,10 @@ const articles = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
+    // Shorter <title> for search results, when the headline runs past the 70
+    // characters search engines show (Bing's report flags longer ones). The
+    // on-page headline, share text and feed keep `title`.
+    searchTitle: z.string().max(70).optional(),
     dek: z.string(), // standfirst; doubles as meta description and RSS summary
     date: z.coerce.date(),
     // draft: true keeps the article out of the build entirely (page, feed,
@@ -72,6 +76,9 @@ const research = defineCollection({
   schema: z.object({
     // --- ours ---------------------------------------------------------------
     headline: z.string(), // the page <title> and the card headline: the finding, in plain English
+    // Shorter <title> for search results when the headline runs past 70
+    // characters. The page and the /research/ card keep `headline`.
+    searchTitle: z.string().max(70).optional(),
     dek: z.string(), // meta description
     cardDek: z.string().optional(), // longer standfirst for the /research/ card; falls back to dek
     date: z.coerce.date(), // the day WE featured it, not the day it was published
