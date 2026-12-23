@@ -69,7 +69,7 @@ def fetch_all():
     headers = auth_headers(key)
     sel = ("npi,slug,name,address_1,city,state,postal_code,zone_slug,zone_name,"
            "phone,website,hours,aggregate_rating,review_count,listing_tier,"
-           "sync_note,primary_npi")
+           "sync_note,primary_npi,closed")
     rows = []
     for offset in range(0, 200_000, PAGE):
         r = requests.get(
@@ -85,9 +85,10 @@ def fetch_all():
         if len(batch) < PAGE:
             break
     # Primaries only — folded duplicates don't get their own page, so
-    # contacting them would be a wasted (and confusing) call.
+    # contacting them would be a wasted (and confusing) call. And never a
+    # clinic marked permanently closed (clinic_closed.sql): it has no page.
     return [c for c in rows if c.get("primary_npi") in (None, c.get("npi"))
-            and c.get("zone_slug") and c.get("name")]
+            and c.get("zone_slug") and c.get("name") and not c.get("closed")]
 
 
 def val(c, field):

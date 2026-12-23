@@ -23,6 +23,12 @@ What it does, carefully:
        FLAGS    — NPIs that vanished from NPPES => nppes_active=false + note
                   (never deleted); NPIs still in NPPES but no longer carrying
                   a pain taxonomy => note only. Both for your review.
+       CLOSED   — a clinic marked closed=true (clinic_closed.sql) is off the
+                  site for good, and this sync leaves it exactly as it is:
+                  never updated, never flagged, never un-closed. Its row stays
+                  in the table, so its NPI is "known" and cannot come back as
+                  a new insert. A NEW NPI on a closed clinic's phone+ZIP is
+                  held back and listed in the summary instead of inserted.
   4. Prints a summary (and into the GitHub run summary), then pings the
      Cloudflare deploy hook so the site rebuilds — only if something changed.
 
@@ -76,6 +82,23 @@ UPDATABLE = [
     "authorized_official_phone", "parent_organization", "organizational_subpart",
     "nppes_last_updated",
 ]
+
+# Ours, not the registry's: set by hand when a clinic has permanently closed.
+# The sync reads `closed` and must never write any of these. guard_fields()
+# strips them from every outgoing payload, and patch_clinic() sends each
+# UPDATE with closed=is.false so the database refuses to touch a closed row
+# even if a future edit to this file gets the logic above it wrong.
+CLOSED_FIELDS = ("closed", "closed_at", "closed_reason")
+
+
+def guard_fields(fields):
+    """Outgoing payload minus anything that could change a clinic's closed state."""
+    return {k: v for k, v in fields.items() if k not in CLOSED_FIELDS}
+
+
+def is_closed(row):
+    return bool(row.get("closed"))
+
 
 S = requests.Session()
 S.headers.update({"apikey": SERVICE_KEY, "Authorization": f"Bearer {SERVICE_KEY}"})
@@ -182,7 +205,7 @@ def norm_addr(a):
 # ---------------------------------------------------------------------------
 # NPPES download.
 # ---------------------------------------------------------------------------
-SYNC_VERSION = 6  # bump on every change; logged at start so runs are unambiguous
+SYNC_VERSION = 7  # bump on every change; logged at start so runs are unambiguous
 
 
 # ---------------------------------------------------------------------------
@@ -340,7 +363,7 @@ def fetch_existing():
             "primary_taxonomy_code,primary_taxonomy_desc,all_taxonomy_codes,provider_credentials,"
             "authorized_official_name,authorized_official_title,authorized_official_phone,"
             "parent_organization,organizational_subpart,nppes_last_updated,"
-            "zone_slug,zone_name,primary_npi,enumeration_type,nppes_active")
+            "zone_slug,zone_name,primary_npi,enumeration_type,nppes_active,closed")
     out, offset, page = [], 0, 1000
     while True:
         r = S.get(f"{SUPABASE_URL}/rest/v1/clinics",
@@ -366,9 +389,12 @@ def patch_clinic(npi, fields):
     """
     if DRY_RUN:
         return
+    fields = guard_fields(fields)
     for attempt in range(3):
         try:
-            r = S.patch(f"{SUPABASE_URL}/rest/v1/clinics", params={"npi": f"eq.{npi}"},
+            # closed=is.false: a closed clinic matches no row, so nothing is written.
+            r = S.patch(f"{SUPABASE_URL}/rest/v1/clinics",
+                        params={"npi": f"eq.{npi}", "closed": "is.false"},
                         headers={"Content-Type": "application/json", "Prefer": "return=minimal"},
                         data=json.dumps(fields), timeout=60)
         except requests.RequestException as e:
@@ -386,7 +412,7 @@ def insert_clinics(rows):
     if DRY_RUN or not rows:
         return
     for i in range(0, len(rows), 200):
-        chunk = rows[i:i + 200]
+        chunk = [guard_fields(r) for r in rows[i:i + 200]]
         r = S.post(f"{SUPABASE_URL}/rest/v1/clinics",
                    headers={"Content-Type": "application/json", "Prefer": "return=minimal"},
                    data=json.dumps(chunk), timeout=120)
@@ -409,11 +435,26 @@ def main():
     wanted_types = {c.get("enumeration_type") for c in existing if c.get("enumeration_type")}
     log(f"Enumeration types in DB (new inserts limited to these): {sorted(wanted_types)}")
 
-    # Dedup lookups from existing data → cluster primary.
-    phone_zip, addr_zip = {}, {}
+    # Closed clinics: a row is closed if it is flagged, or if it is a folded
+    # duplicate of a flagged primary (clinics_public hides both).
+    closed_npis = {str(c["npi"]) for c in existing if is_closed(c)}
+    closed_npis |= {str(c["npi"]) for c in existing
+                    if c.get("primary_npi") and str(c["primary_npi"]) in closed_npis}
+    log(f"Closed clinics (left untouched): {len(closed_npis)}")
+
+    # Dedup lookups from existing data → cluster primary. Closed clinics are
+    # kept OUT of these: a new practice must never be folded into a closed one
+    # (it would inherit a primary that is hidden, and vanish with it). Their
+    # phone+ZIPs go in closed_phone_zip instead, to catch a closed practice
+    # coming back under a new NPI.
+    phone_zip, addr_zip, closed_phone_zip = {}, {}, {}
     for c in existing:
         prim = c.get("primary_npi") or c["npi"]
         pz = (norm_phone(c.get("phone")), zip5(c.get("postal_code")))
+        if str(c["npi"]) in closed_npis:
+            if all(pz):
+                closed_phone_zip.setdefault(pz, c["npi"])
+            continue
         if all(pz):
             phone_zip.setdefault(pz, prim)
         az = (norm_addr(c.get("address_1")), zip5(c.get("postal_code")), (c.get("city") or "").strip().upper())
@@ -424,7 +465,7 @@ def main():
     zone_votes = defaultdict(Counter)          # (state, zip3) -> Counter(zone)
     zone_votes_city = defaultdict(Counter)     # (state, zip3, CITY) -> Counter(zone)
     for c in existing:
-        if not c.get("zone_slug"):
+        if not c.get("zone_slug") or str(c["npi"]) in closed_npis:
             continue
         st, z3 = (c.get("state") or "").upper(), zip5(c.get("postal_code"))[:3]
         if not (st and z3):
@@ -453,6 +494,7 @@ def main():
     diff_samples = []                    # a few example diffs for the summary
     new_by_code = Counter()              # new clinics by primary taxonomy code
     new_folded = 0                       # new NPIs that dedup into existing practices
+    held_closed = []                     # new NPIs on a closed clinic's phone+ZIP — not inserted
     stamp = now_iso()
 
     for row in iter_nppes_rows(zip_path):
@@ -463,6 +505,8 @@ def main():
         known = npi in by_npi
         if known:
             seen_in_file.add(npi)
+        if npi in closed_npis:
+            continue                     # closed: no update, no flag, nothing
         rec = parse_row(row)
         if rec is None:
             continue
@@ -506,6 +550,14 @@ def main():
         else:
             # New pain clinic. Only insert the enumeration types the DB already uses.
             if rec["enumeration_type"] not in wanted_types:
+                continue
+            # Same phone + ZIP as a clinic we marked closed: most likely the
+            # same practice under a new registration. Don't put it back on
+            # the site by itself — hold it and say so, every month, until a
+            # person either reopens the old row or changes its phone.
+            was = closed_phone_zip.get((norm_phone(rec["phone"]), zip5(rec["postal_code"])))
+            if was:
+                held_closed.append((npi, rec["name"], was))
                 continue
             prim = phone_zip.get((norm_phone(rec["phone"]), zip5(rec["postal_code"])))
             if not prim:
@@ -567,6 +619,8 @@ def main():
     # ---- Flags: vanished + taxonomy-changed -------------------------------
     deactivated, tax_changed = 0, 0
     for npi, cur in by_npi.items():
+        if npi in closed_npis:
+            continue
         if npi not in seen_in_file and cur.get("nppes_active") is not False:
             if not brake:
                 patch_clinic(npi, {"nppes_active": False, "last_synced_at": stamp,
@@ -594,7 +648,10 @@ def main():
                f"    by taxonomy code: {codes_txt}\n"
                f"  flagged deactivated: {deactivated}\n"
                f"  flagged taxonomy-changed: {tax_changed}\n"
-               f"Review notes in Supabase: select * from clinics where sync_note is not null;")
+               f"  closed clinics left untouched: {len(closed_npis)}\n"
+               f"  new NPIs HELD BACK (same phone+ZIP as a closed clinic): {len(held_closed)}\n"
+               + "".join(f"    {n} {nm[:38]} — matches closed NPI {w}\n" for n, nm, w in held_closed[:20])
+               +               f"Review notes in Supabase: select * from clinics where sync_note is not null;")
     log(summary)
     gh = os.environ.get("GITHUB_STEP_SUMMARY")
     if gh:
