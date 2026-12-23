@@ -194,7 +194,17 @@ const description = fillDescription(baseDescription, [
   `Compare it with other pain clinics near ${c.cityLabel}.`,
   c.primary_taxonomy_desc && `Registered specialty: ${specialtyLabel}.`,
   yearsInPractice >= 1 && `In the federal NPI registry for ${yearsInPractice} year${yearsInPractice === 1 ? '' : 's'}.`,
+  // Short fallbacks for when the sentences above would run past the limit
+  // (a long practice or city name) and the description is still too short.
+  'Compare nearby pain clinics.',
+  'Listed from public federal records.',
 ]);
+// Share image: the card for this clinic's area (or its state), generated after
+// the build by scripts/area-cards.mjs. Profiles used to share the home-page
+// screenshot, which says nothing about the clinic or where it is.
+const shareImage = c.zoneUrlSlug
+  ? { src: `/social/area/${c.stateSlug}-${c.zoneUrlSlug}.png`, alt: `Pain clinics in the ${c.zoneLabel}, ${c.state} area, where ${name} is listed — ${SITE.name}` }
+  : { src: `/social/area/${c.stateSlug}.png`, alt: `Pain clinics in ${c.state}, where ${name} is listed — ${SITE.name}` };
 const pageTitle = practiceTitle(name, `${c.cityLabel}, ${c.state}`, SITE.name);
 const fromGoogle = [c.latitude != null && 'map location', c.hours && 'hours',
   c.aggregate_rating && 'rating', c.website && 'website'].filter(Boolean);
@@ -202,6 +212,10 @@ const fromGoogle = [c.latitude != null && 'map location', c.hours && 'hours',
 <Base title={`${name} — ${c.cityLabel}, ${c.state}`}
       fullTitle={pageTitle}
       description={description}
+      ogImage={shareImage.src}
+      ogImageAlt={shareImage.alt}
+      ogImageWidth={1200}
+      ogImageHeight={630}
       canonical={canonicalUrl}
       jsonld={[breadcrumbLd(crumbs), clinicLd(c, canonicalUrl)]}>
   <div class="wrap narrow">
