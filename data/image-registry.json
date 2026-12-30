@@ -49,6 +49,46 @@
       "note": "hero VIDEO (mp4, not an image) — same cottonbro shoot as the hero photo, chosen deliberately, so the same-shoot dedup waiver on the hero entry covers it. Pulled via the Pexels API 2026-09-10, then trimmed to the 1.5s-21.5s segment (loop endpoints matched at dHash distance 2), cropped at encode time to the hero photograph's exact 1600x720 framing so the crossfade does not jump, CRF27 (~950KB); the 7s cut restarted too often and read as jerky) and re-encoded to 1920w CRF27 (~1.8MB) for page weight; source_md5 is null because the shipped file is a derivative, not the download. Credit rendered in the hero."
     },
     {
+      "page": "news/do-you-need-a-referral-for-pain-management",
+      "role": "hero",
+      "pexels_id": 39192358,
+      "src_url": "https://www.pexels.com/photo/39192358/",
+      "photographer": null,
+      "source_md5": "13f6e2a3b19864320198d0a99ccb7f9f",
+      "files": [
+        {
+          "path": "/images/news/do-you-need-a-referral-for-pain-management/doctor-discussing-specialist-referral-with-patient-hero.jpg",
+          "md5": "27d7527b61a197c211a4f06a02b365f5",
+          "bytes": 95850
+        },
+        {
+          "path": "/images/news/do-you-need-a-referral-for-pain-management/doctor-discussing-specialist-referral-with-patient-thumb.jpg",
+          "md5": "64c85ce3770e557280c71ebceca30114",
+          "bytes": 28080
+        },
+        {
+          "path": "/images/news/do-you-need-a-referral-for-pain-management/doctor-discussing-specialist-referral-with-patient-share.jpg",
+          "md5": "d67004c0b56bc4ee9dd0d56b3ea71ffe",
+          "bytes": 74185
+        }
+      ]
+    },
+    {
+      "page": "news/do-you-need-a-referral-for-pain-management",
+      "role": "inline",
+      "pexels_id": 27086989,
+      "src_url": "https://www.pexels.com/photo/27086989/",
+      "photographer": null,
+      "source_md5": "18b580ed0cd44e7340f0038142ff5e2b",
+      "files": [
+        {
+          "path": "/images/news/do-you-need-a-referral-for-pain-management/man-calling-insurer-about-referral.jpg",
+          "md5": "a2ba371241bbbcd5f687883f822cb50b",
+          "bytes": 77935
+        }
+      ]
+    },
+    {
       "page": "news/does-insurance-cover-pain-management",
       "role": "hero",
       "pexels_id": null,
